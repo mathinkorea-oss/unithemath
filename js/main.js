@@ -75,6 +75,7 @@
     "class-middle": "classes",
     "class-high": "classes",
     "elementary-math": "classes",
+    "class-pace": "classes",
     "textbook-approach": "classes",
     parents: "parents",
     "learning-update": "parents",
