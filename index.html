@@ -84,6 +84,9 @@
                     >우리 아이에게 맞는 진도</a
                   >
                 </li>
+                <li>
+                  <a href="#tuition-fees" class="nav-sublink">교육비 안내</a>
+                </li>
               </ul>
             </li>
             <li class="nav-item nav-item--has-sub">
@@ -458,23 +461,25 @@
             </div>
           </div>
 
-          <p class="class-academy-registration">
-            유니더수학학원 · 학교교과교습학원 · 보통교과(보습)
-          </p>
-
-          <!-- 최신 교습비등 게시표에 맞춰 입력 -->
           <div
-            class="tuition-fees tuition-fees--hidden"
+            class="tuition-fees content-narrow"
             id="tuition-fees"
             aria-labelledby="tuition-fees-title"
           >
-            <h3 class="tuition-fees-title" id="tuition-fees-title">
-              교습비 안내
+            <!--
+              교육비 표 공개: 최신 교습비등 게시표에 맞춰 tbody에 과정별 <tr> 행을 추가한 뒤,
+              아래 .tuition-fees-table-wrap 에서 tuition-fees-table-wrap--hidden 클래스를 제거하세요.
+            -->
+            <h3 class="class-subsection-title" id="tuition-fees-title">
+              교육비 안내
             </h3>
-            <p class="tuition-fees-note">
-              아래 표는 게시표 내용을 입력한 뒤 공개합니다.
-            </p>
-            <div class="tuition-fees-table-wrap">
+            <div class="tuition-fees-meta">
+              <p>유니더수학학원 · 경기도평택교육지원청 학원 등록 제2879호</p>
+              <p>교습과정: 보통교과(보습)</p>
+            </div>
+            <div
+              class="tuition-fees-table-wrap tuition-fees-table-wrap--hidden"
+            >
               <table class="tuition-fees-table">
                 <thead>
                   <tr>
@@ -485,7 +490,7 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <!--
+                  <!-- 과정별 행 예시
                   <tr>
                     <td></td>
                     <td></td>

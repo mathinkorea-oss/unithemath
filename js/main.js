@@ -76,6 +76,7 @@
     "class-high": "classes",
     "elementary-math": "classes",
     "class-pace": "classes",
+    "tuition-fees": "classes",
     "textbook-approach": "classes",
     parents: "parents",
     "learning-update": "parents",
