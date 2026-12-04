@@ -829,7 +829,7 @@ a:hover {
 /* --- Sections --- */
 .section {
   padding-block: 4rem;
-  scroll-margin-top: calc(var(--header-h) + 1rem);
+  scroll-margin-top: 0;
 }
 
 .section--alt {
