@@ -5,18 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="UNITHEMath — 평택 비전동 중·고등 수학학원, 실수를 배움으로 바꿉니다."
+      content="유니더수학 — 평택 비전동 중·고등 수학학원, 실수를 배움으로 바꿉니다."
     />
-    <title>UNITHEMath | 유니더수학</title>
+    <title>유니더수학 | UNITHEMath</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap"
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"
       rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -25,7 +25,7 @@
 
     <header class="site-header" id="top">
       <div class="container header-inner">
-        <a href="#top" class="logo" aria-label="UNITHEMath 홈으로">
+        <a href="#top" class="logo" aria-label="유니더수학 홈으로">
           <img
             class="logo-img"
             src="assets/logo-unithemath.png"
@@ -33,7 +33,11 @@
             height="44"
             alt=""
           />
-          <span class="logo-text">UNITHEMath</span>
+          <span class="logo-text">
+            <span class="logo-text-ko">유니더수학</span>
+            <span class="logo-sep" aria-hidden="true">|</span>
+            <span class="logo-text-en">UNITHEMath</span>
+          </span>
         </a>
 
         <button
@@ -50,129 +54,205 @@
 
         <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
           <ul class="nav-list">
-            <li><a href="#hero" class="nav-link">Home</a></li>
-            <li><a href="#projects" class="nav-link">수업</a></li>
-            <li><a href="#contact" class="nav-link">Contact</a></li>
+            <li class="nav-item nav-item--has-sub">
+              <a href="#about" class="nav-link">유니더수학 소개</a>
+              <ul class="nav-sub" aria-label="유니더수학 소개 하위 메뉴">
+                <li>
+                  <a href="#philosophy" class="nav-sublink">교육철학</a>
+                </li>
+                <li>
+                  <a href="#director-profile" class="nav-sublink">원장 소개</a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item nav-item--has-sub">
+              <a href="#classes" class="nav-link">수업 안내</a>
+              <ul class="nav-sub" aria-label="수업 안내 하위 메뉴">
+                <li>
+                  <a href="#class-middle" class="nav-sublink">중등 수학</a>
+                </li>
+                <li>
+                  <a href="#class-high" class="nav-sublink">고등 수학</a>
+                </li>
+                <li>
+                  <a href="#elementary-math" class="nav-sublink"
+                    >초등 수학체험</a
+                  >
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item nav-item--has-sub">
+              <a href="#parents" class="nav-link">학부모 안내</a>
+              <ul class="nav-sub" aria-label="학부모 안내 하위 메뉴">
+                <li>
+                  <a href="#learning-update" class="nav-sublink"
+                    >학습 상황 안내</a
+                  >
+                </li>
+                <li>
+                  <a href="#notices" class="nav-sublink">공지사항</a>
+                </li>
+                <li>
+                  <span class="nav-sublink nav-sublink--muted"
+                    >유니더 블로그 (연결 준비)</span
+                  >
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="#contact" class="nav-link nav-link--cta">상담 문의</a>
+            </li>
           </ul>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero" id="hero" aria-labelledby="hero-title">
-        <div class="hero-media" aria-hidden="true">
-          <img
-            class="hero-bg-img"
-            src="assets/hero-math.jpg"
-            alt=""
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-            decoding="async"
-          />
-          <div class="hero-overlay"></div>
-        </div>
-        <div class="container hero-inner">
-          <p class="hero-eyebrow">UNITHEMath is all you need.</p>
-          <p class="hero-location">평택 비전동 중·고등 수학학원</p>
-          <h1 class="hero-title" id="hero-title">
-            실수를 <em>배움</em>으로 바꿉니다
-          </h1>
-          <p class="hero-lead">
-            <span class="hero-lead-line"
-              >개념을 자기 말로 정리하고,</span
-            >
-            <span class="hero-lead-line"
-              >틀린 문제는 어디서 막혔는지 살펴 다시 풀어 봅니다.</span
-            >
-            <span class="hero-lead-line"
-              >스스로 해결하는 경험을 쌓으며 수학 실력과 자신감을 함께
-              키웁니다.</span
-            >
-          </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">수업 프로그램</a>
-            <a href="#contact" class="btn btn-ghost">상담 문의</a>
+      <section class="hero-home" id="hero" aria-labelledby="hero-title">
+        <div class="container hero-home-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-title-line">실수를 배움으로</span>
+              <span class="hero-title-line">바꿉니다</span>
+            </h1>
+            <div class="hero-title-rule" aria-hidden="true"></div>
+            <p class="hero-lead">
+              틀린 문제를 다시 풀며 스스로 해내는 힘을 기릅니다.
+            </p>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-photo-wrap">
+              <img
+                class="hero-photo"
+                src="assets/hero-home.jpg"
+                alt="노트에 수학 풀이를 쓰는 손"
+                width="885"
+                height="392"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </div>
           </div>
         </div>
       </section>
 
       <section
-        class="section projects"
-        id="projects"
-        aria-labelledby="classes-title"
+        class="home-cards"
+        id="highlights"
+        aria-label="유니더수학 안내 카드"
       >
         <div class="container">
-          <header class="section-header section-header--compact">
-            <h2 class="section-title" id="classes-title">유니더수학의 수업</h2>
-          </header>
-
-          <div class="project-grid">
-            <article class="project-card project-card--info">
-              <div class="project-card-visual">
+          <div class="feature-grid">
+            <article class="feature-card feature-card--media-contain feature-card--chalkboard">
+              <a class="feature-card-media" href="#director-profile">
                 <img
-                  src="assets/class-card-director.jpg"
-                  alt="중학교 수학 교과서와 고등학교 고급수학·심화수학 인정도서 표지가 나란히 놓인 모습"
-                  width="960"
-                  height="600"
+                  src="assets/director-math-research.png"
+                  alt="칠판 앞에서 도형과 공식을 설명하는 수학교육학 박사"
+                  width="1536"
+                  height="1024"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
-              <div class="project-card-body">
-                <h3 class="project-name">수학교육학 박사가 설계하는 수업</h3>
-                <p class="project-summary">
-                  고등학교에서 약 27년간 수학을 가르쳤습니다. 교과서 집필과
-                  수능 출제·검토 경험을 바탕으로, 학생이 어떤 개념에서
-                  막히는지 살피고 스스로 풀이를 설명할 수 있도록 지도합니다.
-                </p>
-                <a
-                  href="#director-profile"
-                  class="project-card-link"
-                  >원장 약력 보기 →</a
+              </a>
+              <div class="feature-card-body">
+                <h2 class="feature-card-title">수학교육학 박사</h2>
+                <a class="feature-card-link" href="#director-profile"
+                  >원장 소개 보기 →</a
                 >
               </div>
             </article>
 
-            <article class="project-card project-card--static">
-              <div class="project-card-visual">
+            <article
+              class="feature-card feature-card--media-contain feature-card--textbooks"
+            >
+              <a class="feature-card-media" href="#textbook-approach">
                 <img
-                  src="assets/class-card-textbook.jpg"
-                  alt="펼친 책과 필기 노트, 펜이 놓인 학습 책상(인물 없음)"
-                  width="960"
-                  height="600"
+                  src="assets/director-books-slim.png"
+                  alt="책장에 수학1, 수학3, 공통수학1, 대수, 미적분1 다섯 권"
+                  width="1536"
+                  height="1024"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
-              <div class="project-card-body">
-                <h3 class="project-name">교과서에서 시작하는 수학</h3>
-                <p class="project-summary">
-                  교과서의 개념을 자기 말로 설명하고, 문제를 풀 때 어떤
-                  개념을 왜 쓰는지 확인합니다.
-                </p>
+              </a>
+              <div class="feature-card-body">
+                <h2 class="feature-card-title">교과서로 공부하기</h2>
+                <a class="feature-card-link" href="#textbook-approach"
+                  >수업 방식 보기 →</a
+                >
               </div>
             </article>
 
-            <article class="project-card project-card--static">
-              <div class="project-card-visual">
+            <article class="feature-card">
+              <a class="feature-card-media" href="#learning-update">
                 <img
                   src="assets/class-card-growth.jpg"
-                  alt="노트에 수학 개념을 정리하고 옆에 연필을 둔 학습 장면"
+                  alt="손글씨 피드백이 적힌 학습 노트"
                   width="960"
                   height="600"
                   loading="lazy"
                   decoding="async"
                 />
-              </div>
-              <div class="project-card-body">
-                <h3 class="project-name">꿈을 향해, 오늘 한 걸음</h3>
-                <p class="project-summary">
-                  어려웠던 문제를 다시 풀고 스스로 해결하는 경험을 쌓습니다.
-                  그 경험이 다음 목표에 도전할 자신감으로 이어집니다.
-                </p>
+              </a>
+              <div class="feature-card-body">
+                <h2 class="feature-card-title">꿈을 향해, 오늘 한 걸음</h2>
+                <a class="feature-card-link" href="#learning-update"
+                  >학습 안내 예시 보기 →</a
+                >
               </div>
             </article>
+          </div>
+
+          <a class="notice-strip" href="#elementary-math">
+            <span class="notice-strip-label">공지사항</span>
+            <span class="notice-strip-text"
+              >초등 4~6학년 수학체험 특강 개설 준비 중</span
+            >
+          </a>
+        </div>
+      </section>
+
+      <section
+        class="section section--alt"
+        id="about"
+        aria-labelledby="about-title"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="about-title">유니더수학 소개</h2>
+            <p class="section-desc">
+              교과서에서 출발해, 스스로 설명하고 다시 풀며 실력을 키우는 수학
+              학원입니다.
+            </p>
+          </header>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="philosophy"
+        aria-labelledby="philosophy-title"
+      >
+        <div class="container content-narrow">
+          <h2 class="section-title section-title--sub" id="philosophy-title">
+            교육철학
+          </h2>
+          <div class="prose">
+            <p>
+              수학에서 막히는 지점은 학생마다 다릅니다. 어떤 학생은 개념이
+              헷갈리고, 어떤 학생은 조건을 식으로 옮기는 단계에서 멈춥니다.
+              유니더수학은 먼저 어디까지 이해했는지 살핀 뒤, 그 지점부터 다시
+              이어 갑니다.
+            </p>
+            <p>
+              틀린 문제는 끝이 아니라 출발점입니다. 어디서 막혔는지 짚고, 이해한
+              내용을 자기 말로 설명한 다음 같은 유형을 다시 풀어 봅니다. 한 번
+              스스로 해낸 경험은 다음 문제에 도전할 자신감으로 이어집니다.
+            </p>
+            <p>
+              화려한 속기보다 교과서와 기본 문제에 충실한 공부를 지향합니다.
+              실수를 배움으로 바꾸는 과정을 함께 쌓아 갑니다.
+            </p>
           </div>
         </div>
       </section>
@@ -184,29 +264,22 @@
       >
         <div class="container director-profile-layout">
           <header class="director-profile-header">
-            <h2 class="section-title" id="director-title">
-              유니더수학 원장 소개
+            <h2 class="section-title section-title--sub" id="director-title">
+              원장 소개
             </h2>
           </header>
 
-          <div class="director-profile-content">
+          <div class="director-profile-content prose">
             <p>
               안녕하세요. 유니더수학 원장입니다. 고등학교에서 약 27년간 수학을
-              가르쳤고, 수학교육을 연구하며 교과서 집필과
-              대학수학능력시험 출제·검토에 참여했습니다. 학교와 연구 현장에서
-              쌓은 경험은 지금 유니더수학의 수업을 설계하는 바탕이 되었습니다.
+              가르쳤고, 수학교육을 연구하며 교과서 집필과 대학수학능력시험
+              출제·검토에 참여했습니다. 학교와 연구 현장에서 쌓은 경험은 지금
+              유니더수학의 수업을 설계하는 바탕이 되었습니다.
             </p>
             <p>
-              학생이 문제 앞에서 멈추면 먼저 어디까지 이해했는지 살핍니다.
-              개념이 헷갈리는 학생과 개념은 알지만 문제의 조건을 식으로
-              옮기기 어려운 학생에게는 서로 다른 설명이 필요합니다. 막힌
-              지점을 함께 찾고, 이해한 내용을 자기 말로 설명한 뒤 다시 풀어
-              보게 합니다.
-            </p>
-            <p>
-              한 번 막혔던 문제를 스스로 해결하는 경험은 다음 문제에 도전할
-              자신감으로 이어집니다. 유니더수학에서는 학생들이 그런 경험을
-              쌓도록 지도합니다.
+              학생이 문제 앞에서 멈추면 먼저 어디까지 이해했는지 살핍니다. 막힌
+              지점을 함께 찾고, 이해한 내용을 자기 말로 설명한 뒤 다시 풀어 보게
+              합니다.
             </p>
 
             <h3 class="director-subtitle">주요 약력</h3>
@@ -296,91 +369,215 @@
       </section>
 
       <section
+        class="section section--alt"
+        id="classes"
+        aria-labelledby="classes-title"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="classes-title">수업 안내</h2>
+            <p class="section-desc">
+              중학교 1학년부터 고등학교 3학년까지 정규 수업을 운영합니다. 반별
+              요일·시간은 홈페이지에 게시하지 않으며, 상담을 통해 수업 가능
+              시간을 안내해 드립니다.
+            </p>
+          </header>
+
+          <div class="class-grid">
+            <article class="class-card" id="class-middle">
+              <h3 class="class-card-title">중등 수학</h3>
+              <p class="class-card-meta">중1 ~ 중3 · 정규 수업</p>
+              <p>
+                교과서 개념을 스스로 설명하고, 기본·심화 문제를 단계적으로
+                풉니다. 계산 실수와 개념 혼동을 짚어 다시 풀며 익숙함을 쌓습니다.
+              </p>
+            </article>
+
+            <article class="class-card" id="class-high">
+              <h3 class="class-card-title">고등 수학</h3>
+              <p class="class-card-meta">고1 ~ 고3 · 정규 수업</p>
+              <p>
+                내신과 수능 공통의 기초를 교과서 중심으로 다집니다. 유형별
+                문제에서 막히는 지점을 기록하고, 같은 개념을 다른 문장으로
+                다시 연습합니다.
+              </p>
+            </article>
+
+            <article class="class-card class-card--pending" id="elementary-math">
+              <h3 class="class-card-title">초등 수학체험</h3>
+              <p class="class-card-meta">
+                초4 ~ 초6 · 5~10회 체험 특강 ·
+                <strong class="badge-pending">개설 준비 중</strong>
+              </p>
+              <p>
+                중학교 수학으로 이어지는 사고력과 교과서 읽기 습관을 미리
+                경험하는 짧은 프로그램을 준비하고 있습니다. 일정과 신청 방법은
+                확정되는 대로 공지사항에 안내합니다.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="textbook-approach"
+        aria-labelledby="textbook-approach-title"
+      >
+        <div class="container content-narrow">
+          <h2 class="section-title section-title--sub" id="textbook-approach-title">
+            교과서로 공부하기
+          </h2>
+          <div class="prose">
+            <p>
+              학생이 교과서에서 배운 개념을 자기 말로 설명하고, 문제를 풀며
+              어디에 쓰이는지 확인합니다.
+            </p>
+            <p>
+              수업에서는 교과서 본문과 예제를 바탕으로 개념을 정리하고, 연습
+              문제를 풀 때 어떤 조건에서 어떤 식을 세우는지 함께 점검합니다.
+              틀린 문제는 풀이 과정을 되돌아보며 같은 유형을 다시 도전합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--alt"
+        id="parents"
+        aria-labelledby="parents-title"
+      >
+        <div class="container">
+          <header class="section-header">
+            <h2 class="section-title" id="parents-title">학부모 안내</h2>
+          </header>
+        </div>
+      </section>
+
+      <section
+        class="section"
+        id="learning-update"
+        aria-labelledby="learning-update-title"
+      >
+        <div class="container content-narrow">
+          <h2 class="section-title section-title--sub" id="learning-update-title">
+            우리 아이는 지금 어디까지 이해했을까?
+          </h2>
+          <p class="section-desc section-desc--tight">
+            수업 후 학부모님께 전달하는 학습 상황 안내의 형식입니다. 아래는
+            실제 학생 기록이 아닌 <strong>학부모 안내 예시</strong>입니다.
+          </p>
+
+          <div class="learning-example" role="article" aria-label="학부모 안내 예시">
+            <p class="learning-example-label">학부모 안내 예시</p>
+            <div class="learning-example-block">
+              <h3 class="learning-example-heading">혼자 할 수 있는 부분</h3>
+              <p>
+                일차함수 그래프의 기울기가 양수일 때 그래프가 오른쪽 위로 향한다는
+                설명을 교과서 문장을 바꿔 말했습니다. 기본 예제 두 문항은 혼자
+                풀고 맞혔습니다.
+              </p>
+            </div>
+            <div class="learning-example-block">
+              <h3 class="learning-example-heading">아직 도움이 필요한 부분</h3>
+              <p>
+                문장제 문제에서 “속력과 시간”을 변수로 두는 단계에서 망설였습니다.
+                식을 세운 뒤 계산은 정확했으므로, 다음 수업에서 조건 정리 연습을
+                이어 갑니다.
+              </p>
+            </div>
+            <div class="learning-example-block">
+              <h3 class="learning-example-heading">다음 수업 계획</h3>
+              <p>
+                교과서 심화 예제 1~2문항을 함께 읽고, 비슷한 조건의 연습 문제를
+                스스로 설명하며 풀도록 합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--alt"
+        id="notices"
+        aria-labelledby="notices-title"
+      >
+        <div class="container content-narrow">
+          <h2 class="section-title section-title--sub" id="notices-title">
+            공지사항
+          </h2>
+          <ul class="notice-list">
+            <li>
+              <a class="notice-list-link" href="#elementary-math">
+                <span class="notice-list-title"
+                  >초등 4~6학년 수학체험 특강 개설 준비 중</span
+                >
+                <time class="notice-list-date" datetime="2025-11-28"
+                  >2025. 11. 28.</time
+                >
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section
         class="section contact"
         id="contact"
         aria-labelledby="contact-title"
       >
-        <div class="container contact-layout">
-          <div class="contact-intro">
-            <h2 class="section-title" id="contact-title">Contact</h2>
+        <div class="container content-narrow">
+          <header class="section-header">
+            <h2 class="section-title" id="contact-title">상담 문의</h2>
             <p class="section-desc">
-              수업 상담과 학원 문의를 환영합니다. 아래 양식을 작성해 주시면
-              빠르게 답변 드리겠습니다.
+              수업·레벨·시간 문의를 환영합니다. 편한 방법으로 연락해 주세요.
             </p>
-            <dl class="contact-meta">
-              <div>
-                <dt>Email</dt>
-                <dd>
-                  <a href="mailto:unithemath@naver.com">unithemath@naver.com</a>
-                </dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd>경기도 평택시 만세로 1845-2 광신프라자 7층</dd>
-              </div>
-            </dl>
+          </header>
+
+          <div class="contact-visit">
+            <h3 class="contact-visit-title">중·고등 수학 방문 상담</h3>
+            <p class="contact-visit-desc">
+              화요일과 목요일에 방문 상담을 진행합니다. 학생의 학년에 맞는 상담과
+              방문 가능한 시간을 선택해 주세요.
+            </p>
+            <a
+              class="btn btn-primary contact-visit-booking"
+              href="https://booking.naver.com/booking/6/bizes/1115546"
+              target="_blank"
+              rel="noopener noreferrer"
+              >네이버로 방문 상담 예약하기</a
+            >
+            <p class="contact-quick-links">
+              <a href="tel:031-618-6616">전화로 문의하기</a>
+              <span class="contact-quick-links-sep" aria-hidden="true">·</span>
+              <a
+                href="https://pf.kakao.com/_MxkRxiG/chat"
+                target="_blank"
+                rel="noopener noreferrer"
+                >카카오톡으로 문의하기</a
+              >
+            </p>
           </div>
 
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-row">
-              <div class="form-field">
-                <label for="name">이름</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  autocomplete="name"
-                  required
-                  minlength="2"
-                  placeholder="홍길동"
-                />
-                <span class="field-error" id="name-error" role="alert"></span>
-              </div>
-              <div class="form-field">
-                <label for="email">이메일</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autocomplete="email"
-                  required
-                  placeholder="you@email.com"
-                />
-                <span class="field-error" id="email-error" role="alert"></span>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="subject">제목</label>
-              <input
-                type="text"
-                id="subject"
-                name="subject"
-                required
-                minlength="3"
-                placeholder="프로젝트 문의"
-              />
-              <span class="field-error" id="subject-error" role="alert"></span>
-            </div>
-
-            <div class="form-field">
-              <label for="message">메시지</label>
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                minlength="10"
-                placeholder="하고 싶은 이야기를 적어 주세요"
-              ></textarea>
-              <span class="field-error" id="message-error" role="alert"></span>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-full">
-              메시지 보내기
-            </button>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+          <ul class="contact-channels">
+            <li class="contact-channel">
+              <span class="contact-channel-label">오시는 길</span>
+              <p class="contact-address">
+                경기도 평택시 만세로 1845-2 광신프라자 7층
+              </p>
+              <a
+                class="btn btn-outline"
+                href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%EB%8F%84%20%ED%8F%89%ED%83%9D%EC%8B%9C%20%EB%A7%8C%EC%84%B8%EB%A1%9C%201845-2%20%EA%B4%91%EC%8B%A0%ED%94%84%EB%9D%BC%EC%9E%90"
+                target="_blank"
+                rel="noopener noreferrer"
+                >네이버지도 길찾기</a
+              >
+            </li>
+            <li class="contact-channel">
+              <span class="contact-channel-label">이메일</span>
+              <a href="mailto:unithemath@naver.com">unithemath@naver.com</a>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
@@ -388,6 +585,9 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-copy">
+          <p class="footer-line footer-line--inquiry">
+            <a href="#contact">상담 문의</a>
+          </p>
           <p class="footer-line">
             대표이사: 유기종 · 소재지: 경기도 평택시 만세로 1845-2 광신프라자/7층
             · 사업자등록번호: 820-86-02838
