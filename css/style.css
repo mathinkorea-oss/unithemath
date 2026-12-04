@@ -273,11 +273,12 @@ a:hover {
 
   .nav-sub {
     position: absolute;
-    top: calc(100% + 0.35rem);
+    top: 100%;
     left: 0;
-    min-width: 10.5rem;
+    z-index: 20;
+    min-width: 12.75rem;
     margin: 0;
-    padding: 0.4rem;
+    padding: 0.35rem 0.4rem 0.4rem;
     list-style: none;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -923,6 +924,100 @@ a:hover {
   font-weight: 700;
 }
 
+.class-subsection {
+  margin-top: 2.75rem;
+  max-width: 46rem;
+}
+
+.class-subsection-title {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.class-subsection-prose {
+  margin-bottom: 1.1rem;
+}
+
+.class-subsection-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.class-subsection-link:hover {
+  color: var(--accent-hover);
+}
+
+.class-academy-registration {
+  margin: 2rem 0 0;
+  max-width: 46rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  text-align: left;
+  word-break: keep-all;
+}
+
+.tuition-fees {
+  margin-top: 3rem;
+  max-width: 52rem;
+}
+
+.tuition-fees--hidden {
+  display: none;
+}
+
+.tuition-fees-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.tuition-fees-note {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.tuition-fees-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.tuition-fees-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tuition-fees-table th,
+.tuition-fees-table td {
+  padding: 0.75rem 0.85rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  word-break: keep-all;
+}
+
+.tuition-fees-table th {
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--bg-elevated);
+}
+
+.tuition-fees-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 /* --- Director --- */
 .director-profile-layout {
   max-width: 46rem;
@@ -1217,6 +1312,36 @@ a:hover {
   margin: 0 0 0.4rem;
   line-height: 1.65;
   word-break: keep-all;
+}
+
+.footer-line--meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.footer-item {
+  display: inline-block;
+}
+
+.footer-item:not(:last-child)::after {
+  content: "·";
+  margin-left: 0.5rem;
+  color: rgba(90, 100, 120, 0.75);
+}
+
+@media (max-width: 640px) {
+  .footer-line--meta {
+    gap: 0.2rem 0.45rem;
+    padding-inline: 0.25rem;
+  }
+
+  .footer-item {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
 }
 
 .footer-line a {
