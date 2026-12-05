@@ -891,6 +891,14 @@ a:hover {
   --major-band-gap-below: 0;
 }
 
+.section-title-band--ink {
+  background: #292929;
+}
+
+.section-title-band--ink .section-title--major {
+  color: #faf8f3;
+}
+
 .section-title {
   margin: 0 0 0.65rem;
   font-family: var(--font-serif);
