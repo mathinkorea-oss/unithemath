@@ -58,9 +58,6 @@
 
   const sections = sectionIds
     .map(function (id) {
-      if (id === "contact") {
-        return document.querySelector(".section.contact");
-      }
       return document.getElementById(id);
     })
     .filter(Boolean);

@@ -11,21 +11,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Kalam&family=Noto+Serif+KR:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=contact-band-pad-1" />
   </head>
   <body>
+    <div id="top" class="page-top-anchor" tabindex="-1" aria-hidden="true"></div>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-    <header class="site-header" id="top">
+    <header class="site-header">
       <div class="container header-inner">
-        <a href="#top" class="logo" aria-label="유니더수학 홈으로">
+        <a href="#top" class="logo" aria-label="유니더수학 홈">
           <img
             class="logo-img"
             src="assets/logo-unithemath.png"
@@ -33,10 +34,17 @@
             height="44"
             alt=""
           />
-          <span class="logo-text">
-            <span class="logo-text-ko">유니더수학</span>
-            <span class="logo-sep" aria-hidden="true">|</span>
-            <span class="logo-text-en">UNITHEMath</span>
+          <span class="logo-text" aria-hidden="true">
+            <img
+              class="logo-wordmark-ko"
+              src="assets/logo-wordmark-ko.png"
+              width="512"
+              height="104"
+              alt=""
+              decoding="async"
+            />
+            <span class="logo-sep">|</span>
+            <span class="logo-slogan-en">Unithemath is all you need</span>
           </span>
         </a>
 
@@ -120,10 +128,11 @@
         <div class="container hero-home-grid">
           <div class="hero-copy">
             <h1 class="hero-title" id="hero-title">
-              <span class="hero-title-line">실수를 배움으로</span>
+              <span class="hero-title-line"
+                >실수를 <span class="hero-title-keep">배움으로</span></span
+              >
               <span class="hero-title-line">바꿉니다</span>
             </h1>
-            <div class="hero-title-rule" aria-hidden="true"></div>
             <p class="hero-lead">
               틀린 문제를 다시 풀며 스스로 해내는 힘을 기릅니다.
             </p>
@@ -150,14 +159,15 @@
         aria-label="유니더수학 안내 카드"
       >
         <div class="container">
+          <div class="section-rail section-rail--site">
           <div class="feature-grid">
             <article class="feature-card feature-card--media-contain feature-card--chalkboard">
               <a class="feature-card-media" href="#director-profile">
                 <img
-                  src="assets/director-math-research.png"
-                  alt="칠판 앞에서 도형과 공식을 설명하는 수학교육학 박사"
-                  width="1536"
-                  height="1024"
+                  src="assets/director-math-geometry.png"
+                  alt="칠판에 그린 두 기하 도형 중 오른쪽 도형을 분필로 가리키는 원장"
+                  width="1024"
+                  height="682"
                   loading="lazy"
                   decoding="async"
                 />
@@ -217,6 +227,7 @@
               >초등 4~6학년 수학체험 특강 개설 준비 중</span
             >
           </a>
+          </div>
         </div>
       </section>
 
@@ -226,17 +237,19 @@
         aria-labelledby="about-title"
       >
         <div class="container">
-          <header class="section-header section-header--major">
-            <div class="section-title-band section-title-band--ink">
-              <h2 class="section-title section-title--major" id="about-title">
-                유니더수학 소개
-              </h2>
-            </div>
-            <p class="section-desc">
-              교과서에서 출발해, 스스로 설명하고 다시 풀며 실력을 키우는 수학
-              학원입니다.
-            </p>
-          </header>
+          <div class="section-rail section-rail--site">
+            <header class="section-header section-header--major">
+              <div class="section-title-band section-title-band--ink">
+                <h2 class="section-title section-title--major" id="about-title">
+                  유니더수학 소개
+                </h2>
+              </div>
+              <p class="section-desc">
+                교과서에서 출발해, 스스로 설명하고 다시 풀며 실력을 키우는 수학
+                학원입니다.
+              </p>
+            </header>
+          </div>
         </div>
       </section>
 
@@ -246,7 +259,8 @@
         aria-labelledby="philosophy-title"
       >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
+          <div class="section-rail section-rail--body">
             <h2 class="section-title section-title--sub" id="philosophy-title">
               교육철학
             </h2>
@@ -268,6 +282,7 @@
             </p>
           </div>
           </div>
+          </div>
         </div>
       </section>
 
@@ -277,7 +292,8 @@
         aria-labelledby="director-title"
       >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
+          <div class="section-rail section-rail--body">
           <header class="director-profile-header">
             <h2 class="section-title section-title--sub" id="director-title">
               원장 소개
@@ -381,6 +397,7 @@
             </ul>
           </div>
           </div>
+          </div>
         </div>
       </section>
 
@@ -390,116 +407,116 @@
         aria-labelledby="classes-title"
       >
         <div class="container">
-          <header class="section-header section-header--major">
-            <div class="section-title-band section-title-band--ink">
-              <h2 class="section-title section-title--major" id="classes-title">
-                수업 안내
-              </h2>
-            </div>
-            <p class="section-desc">
-              중학교 1학년부터 고등학교 3학년까지 정규 수업을 운영합니다. 반별
-              요일·시간은 홈페이지에 게시하지 않으며, 상담을 통해 수업 가능
-              시간을 안내해 드립니다.
-            </p>
-          </header>
-
-          <div class="class-grid">
-            <article class="class-card" id="class-middle">
-              <h3 class="class-card-title">중등 수학</h3>
-              <p class="class-card-meta">중1 ~ 중3 · 정규 수업</p>
-              <p>
-                교과서 개념을 스스로 설명하고, 기본·심화 문제를 단계적으로
-                풉니다. 계산 실수와 개념 혼동을 짚어 다시 풀며 익숙함을 쌓습니다.
-              </p>
-            </article>
-
-            <article class="class-card" id="class-high">
-              <h3 class="class-card-title">고등 수학</h3>
-              <p class="class-card-meta">고1 ~ 고3 · 정규 수업</p>
-              <p>
-                내신과 수능 공통의 기초를 교과서 중심으로 다집니다. 유형별
-                문제에서 막히는 지점을 기록하고, 같은 개념을 다른 문장으로
-                다시 연습합니다.
-              </p>
-            </article>
-
-            <article class="class-card class-card--pending" id="elementary-math">
-              <h3 class="class-card-title">초등 수학체험</h3>
-              <p class="class-card-meta">
-                초4 ~ 초6 · 5~10회 체험 특강 ·
-                <strong class="badge-pending">개설 준비 중</strong>
-              </p>
-              <p>
-                중학교 수학으로 이어지는 사고력과 교과서 읽기 습관을 미리
-                경험하는 짧은 프로그램을 준비하고 있습니다. 일정과 신청 방법은
-                확정되는 대로 공지사항에 안내합니다.
-              </p>
-            </article>
-          </div>
-
-          <div class="class-subsection subsection-band subsection-band--embedded">
-            <div class="content-narrow">
-              <h3 class="class-subsection-title" id="class-pace">
-                우리 아이에게 맞는 진도
-              </h3>
-              <div class="prose class-subsection-prose">
-                <p>
-                  이미 공부한 범위가 있는 학생은 상담 때 사용한 교재와 공부한
-                  단원을 알려 주세요. 진단평가와 풀이 과정을 살펴, 혼자 풀 수 있는
-                  부분과 다시 짚을 부분을 구분하고 어디서부터 수업을 이어갈지
-                  정합니다.
-                </p>
-                <p>
-                  새 단원을 공부하는 동안에도 누적테스트에 이전 단원의 문제를 함께
-                  담습니다. 시간이 지난 뒤에도 스스로 풀 수 있는지 확인하고, 막히는
-                  부분은 개념을 다시 짚은 뒤 비슷한 문제로 점검합니다.
-                </p>
+          <div class="section-rail section-rail--site">
+            <header class="section-header section-header--major">
+              <div class="section-title-band section-title-band--ink">
+                <h2 class="section-title section-title--major" id="classes-title">
+                  수업 안내
+                </h2>
               </div>
-              <a class="class-subsection-link" href="#contact"
-                >학습 진도 상담하기 →</a
-              >
-            </div>
-          </div>
+              <p class="section-desc">
+                중학교 1학년부터 고등학교 3학년까지 정규 수업을 운영합니다. 반별
+                요일·시간은 홈페이지에 게시하지 않으며, 상담을 통해 수업 가능
+                시간을 안내해 드립니다.
+              </p>
+            </header>
 
-          <div
-            class="tuition-fees content-narrow"
-            id="tuition-fees"
-            aria-labelledby="tuition-fees-title"
-          >
-            <!--
-              교육비 표 공개: 최신 교습비등 게시표에 맞춰 tbody에 과정별 <tr> 행을 추가한 뒤,
-              아래 .tuition-fees-table-wrap 에서 tuition-fees-table-wrap--hidden 클래스를 제거하세요.
-            -->
-            <h3 class="class-subsection-title" id="tuition-fees-title">
-              교육비 안내
-            </h3>
-            <div class="tuition-fees-meta">
-              <p>유니더수학학원 · 경기도평택교육지원청 학원 등록 제2879호</p>
-              <p>교습과정: 보통교과(보습)</p>
-            </div>
-            <div
-              class="tuition-fees-table-wrap tuition-fees-table-wrap--hidden"
-            >
-              <table class="tuition-fees-table">
-                <thead>
-                  <tr>
-                    <th scope="col">과정명</th>
-                    <th scope="col">교습기간</th>
-                    <th scope="col">총 교습시간</th>
-                    <th scope="col">교습비</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <!-- 과정별 행 예시
-                  <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                  </tr>
-                  -->
-                </tbody>
-              </table>
+            <div class="class-layout">
+              <div class="class-grid">
+                <article class="class-card" id="class-middle">
+                  <h3 class="class-card-title">중등 수학</h3>
+                  <p class="class-card-meta">중1 ~ 중3 · 정규 수업</p>
+                  <p>
+                    교과서 개념을 스스로 설명하고, 기본·심화 문제를 단계적으로
+                    풉니다. 계산 실수와 개념 혼동을 짚어 다시 풀며 익숙함을 쌓습니다.
+                  </p>
+                </article>
+
+                <article class="class-card" id="class-high">
+                  <h3 class="class-card-title">고등 수학</h3>
+                  <p class="class-card-meta">고1 ~ 고3 · 정규 수업</p>
+                  <p>
+                    내신과 수능 공통의 기초를 교과서 중심으로 다집니다. 유형별
+                    문제에서 막히는 지점을 기록하고, 같은 개념을 다른 문장으로
+                    다시 연습합니다.
+                  </p>
+                </article>
+
+                <article
+                  class="class-card class-card--pending"
+                  id="elementary-math"
+                >
+                  <h3 class="class-card-title">초등 수학체험</h3>
+                  <p class="class-card-meta">
+                    초4 ~ 초6 · 5~10회 체험 특강 ·
+                    <strong class="badge-pending">개설 준비 중</strong>
+                  </p>
+                  <p>
+                    중학교 수학으로 이어지는 사고력과 교과서 읽기 습관을 미리
+                    경험하는 짧은 프로그램을 준비하고 있습니다. 일정과 신청 방법은
+                    확정되는 대로 공지사항에 안내합니다.
+                  </p>
+                </article>
+              </div>
+
+              <article class="class-card class-card--full" id="class-pace">
+                <h3 class="class-card-title">우리 아이에게 맞는 진도</h3>
+                <div class="class-card-prose">
+                  <p>
+                    이미 공부한 범위가 있는 학생은 상담 때 사용한 교재와 공부한
+                    단원을 알려 주세요. 진단평가와 풀이 과정을 살펴, 혼자 풀 수 있는
+                    부분과 다시 짚을 부분을 구분하고 어디서부터 수업을 이어갈지
+                    정합니다.
+                  </p>
+                  <p>
+                    새 단원을 공부하는 동안에도 누적테스트에 이전 단원의 문제를 함께
+                    담습니다. 시간이 지난 뒤에도 스스로 풀 수 있는지 확인하고, 막히는
+                    부분은 개념을 다시 짚은 뒤 비슷한 문제로 점검합니다.
+                  </p>
+                </div>
+                <a class="class-subsection-link" href="#contact"
+                  >학습 진도 상담하기 →</a
+                >
+              </article>
+
+              <article
+                class="class-card class-card--full tuition-fees tuition-fees--title-only"
+                id="tuition-fees"
+                aria-labelledby="tuition-fees-title"
+              >
+                <!--
+                  교육비 입력: 아래 tbody에 과정별 <tr>(과정명·교습기간·총 교습시간·교습비)을 추가하세요.
+                  공개: .tuition-fees-table-wrap 에서 tuition-fees-table-wrap--hidden 클래스를 제거하세요.
+                -->
+                <h3 class="class-card-title" id="tuition-fees-title">
+                  교육비 안내
+                </h3>
+                <div
+                  class="tuition-fees-table-wrap tuition-fees-table-wrap--hidden"
+                  aria-hidden="true"
+                >
+                  <table class="tuition-fees-table">
+                    <thead>
+                      <tr>
+                        <th scope="col">과정명</th>
+                        <th scope="col">교습기간</th>
+                        <th scope="col">총 교습시간</th>
+                        <th scope="col">교습비</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <!-- 과정별 행 예시
+                      <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                      </tr>
+                      -->
+                    </tbody>
+                  </table>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -511,7 +528,8 @@
         aria-labelledby="textbook-approach-title"
       >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
+          <div class="section-rail section-rail--body">
             <h2 class="section-title section-title--sub" id="textbook-approach-title">
               교과서로 공부하기
             </h2>
@@ -527,6 +545,7 @@
             </p>
           </div>
           </div>
+          </div>
         </div>
       </section>
 
@@ -536,13 +555,19 @@
         aria-labelledby="parents-title"
       >
         <div class="container">
-          <header class="section-header section-header--major">
-            <div class="section-title-band section-title-band--ink">
-              <h2 class="section-title section-title--major" id="parents-title">
-                학부모 안내
-              </h2>
-            </div>
-          </header>
+          <div class="section-rail section-rail--site">
+            <header class="section-header section-header--major">
+              <div class="section-title-band section-title-band--ink">
+                <h2 class="section-title section-title--major" id="parents-title">
+                  학부모 안내
+                </h2>
+              </div>
+              <p class="section-desc">
+                자녀가 어디까지 이해했는지, 수업에서는 무엇을 점검하고 어떻게
+                돕는지 안내합니다.
+              </p>
+            </header>
+          </div>
         </div>
       </section>
 
@@ -552,7 +577,8 @@
         aria-labelledby="learning-update-title"
       >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
+          <div class="section-rail section-rail--body">
             <h2 class="section-title section-title--sub" id="learning-update-title">
               우리 아이는 지금 어디까지 이해했을까?
             </h2>
@@ -588,6 +614,7 @@
             </div>
           </div>
           </div>
+          </div>
         </div>
       </section>
 
@@ -597,7 +624,8 @@
         aria-labelledby="notices-title"
       >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
+          <div class="section-rail section-rail--body">
             <h2 class="section-title section-title--sub" id="notices-title">
               공지사항
             </h2>
@@ -614,15 +642,20 @@
             </li>
             </ul>
           </div>
+          </div>
         </div>
       </section>
 
-      <section class="section contact" aria-labelledby="contact">
+      <section
+        class="section contact"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
         <div class="container">
-          <div class="content-narrow">
+          <div class="section-rail section-rail--site">
           <header class="section-header section-header--major">
             <div class="section-title-band section-title-band--ink">
-              <h2 class="section-title section-title--major" id="contact">
+              <h2 class="section-title section-title--major" id="contact-title">
                 상담 문의
               </h2>
             </div>
@@ -679,9 +712,6 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-copy">
-          <p class="footer-line footer-line--inquiry">
-            <a href="#contact">상담 문의</a>
-          </p>
           <p class="footer-line footer-line--meta">
             <span class="footer-item">대표이사: 유기종</span>
             <span class="footer-item"
@@ -708,7 +738,7 @@
             >
           </p>
         </div>
-        <a href="#top" class="footer-top">맨 위로</a>
+        <a href="#top" class="footer-top">맨 위로 ↑</a>
       </div>
     </footer>
 
