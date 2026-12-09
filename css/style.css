@@ -1695,53 +1695,81 @@ html.hero-ink-preview .hero-photo-wrap::before {
   box-shadow: 0 6px 18px var(--accent-glow);
 }
 
+/* 모바일: 세로 스택 + 문의 줄은 인라인(실기기에서 flex 링크가 한 줄씩 떨어지는 현상 방지) */
 .contact-visit-meta {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: flex-start;
-  row-gap: 0.45rem;
-  column-gap: clamp(1.25rem, 3.5vw, 2.75rem);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
   margin: 1rem 0 0;
-  text-align: left;
-}
-
-.contact-visit-meta-group {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 0.5rem;
-  margin: 0;
+  font-size: 0.9rem;
   line-height: 1.55;
+  text-align: left;
   word-break: keep-all;
 }
 
-.contact-visit-meta-group--inquiry {
-  font-size: 0.9rem;
+.contact-visit-meta-inquiry {
+  display: block;
+  max-width: 100%;
 }
 
-.contact-visit-meta-group--place {
-  flex: 1 1 100%;
-  font-size: 0.9375rem;
+.contact-visit-meta .contact-visit-meta-sep--wide {
+  display: none;
+}
+
+.contact-visit-meta .contact-visit-map-link {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
 }
 
 @media (min-width: 900px) {
-  .contact-visit-meta-group--place {
+  .contact-visit-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .contact-visit-meta-inquiry {
+    display: inline-flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+    max-width: 100%;
+  }
+
+  .contact-visit-meta .contact-visit-meta-sep--wide {
+    display: inline;
+    flex: 0 0 auto;
+  }
+
+  .contact-visit-meta .contact-visit-map-link {
+    display: inline;
+    margin-top: 0;
     flex: 0 1 auto;
   }
 }
 
 .contact-quick-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.2rem 0.1rem;
+  display: inline;
+  padding: 0.35rem 0;
   color: var(--text-muted);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 0.15em;
   text-decoration-color: rgba(26, 107, 74, 0.35);
   border-radius: 2px;
+}
+
+.contact-visit-meta .contact-quick-link,
+.contact-visit-meta .contact-visit-map-link {
+  display: inline;
+  padding-block: 0.45rem;
+  padding-inline: 0.1rem;
 }
 
 .contact-quick-link:hover {
@@ -1759,16 +1787,10 @@ html.hero-ink-preview .hero-photo-wrap::before {
   user-select: none;
 }
 
-.contact-visit-place {
-  color: var(--text);
-  font-weight: 500;
-}
-
 .contact-visit-map-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.2rem 0.1rem;
+  display: inline;
+  padding: 0.35rem 0;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
