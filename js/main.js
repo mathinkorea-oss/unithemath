@@ -123,6 +123,9 @@
   function findTitleForAnchorId(id) {
     const target = document.getElementById(id);
     if (!target) return null;
+    if (target.matches("details.notice-details")) {
+      return target.querySelector("summary");
+    }
     if (target.matches("h1, h2, h3")) return target;
 
     const labelledBy = target.getAttribute("aria-labelledby");
@@ -153,6 +156,20 @@
     });
   }
 
+  function createScrollBackAnchor(labelText) {
+    const wrap = document.createElement("p");
+    wrap.className = "scroll-back";
+
+    const back = document.createElement("a");
+    back.href = "#";
+    back.className = "scroll-back-link";
+    back.textContent = labelText;
+    back.addEventListener("click", onScrollBackClick);
+
+    wrap.appendChild(back);
+    return wrap;
+  }
+
   function updateScrollBackLink() {
     removeScrollBackLinks();
     if (!scrollReturnStack.length) return;
@@ -161,20 +178,49 @@
     const here = currentHashId();
     if (!entry || entry.toId !== here) return;
 
+    if (entry.toId === "notice-elementary-experience") {
+      const body = document.querySelector(
+        "#notice-elementary-experience .notice-details-body"
+      );
+      if (!body) return;
+      body.appendChild(
+        createScrollBackAnchor("← 초등 수학체험으로 돌아가기")
+      );
+      return;
+    }
+
     const title = findTitleForAnchorId(entry.toId);
     if (!title || !title.parentNode) return;
 
-    const wrap = document.createElement("p");
-    wrap.className = "scroll-back";
+    title.parentNode.insertBefore(
+      createScrollBackAnchor("← 이전 위치로"),
+      title
+    );
+  }
 
-    const back = document.createElement("a");
-    back.href = "#";
-    back.className = "scroll-back-link";
-    back.textContent = "← 이전 위치로";
-    back.addEventListener("click", onScrollBackClick);
+  function focusReturnLink(link) {
+    if (!link) return;
+    link.setAttribute("tabindex", "-1");
+    link.focus({ preventScroll: true });
+    link.addEventListener(
+      "blur",
+      function () {
+        link.removeAttribute("tabindex");
+      },
+      { once: true }
+    );
+  }
 
-    wrap.appendChild(back);
-    title.parentNode.insertBefore(wrap, title);
+  function scrollToElementaryExperienceLink() {
+    const link = document.getElementById("elementary-experience-example-link");
+    if (!link) return;
+    const headerEl = document.querySelector(".site-header");
+    const offset = (headerEl ? headerEl.offsetHeight : 64) + 8;
+    const top = link.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    window.setTimeout(function () {
+      focusReturnLink(link);
+    }, 320);
   }
 
   function onScrollBackClick(e) {
@@ -183,6 +229,20 @@
 
     const entry = scrollReturnStack.pop();
     setNavOpen(false);
+    removeScrollBackLinks();
+
+    if (entry.toId === "notice-elementary-experience") {
+      history.replaceState(
+        null,
+        "",
+        window.location.pathname +
+          window.location.search +
+          "#elementary-math"
+      );
+      scrollToElementaryExperienceLink();
+      window.setTimeout(updateScrollBackLink, 360);
+      return;
+    }
 
     const nextUrl =
       window.location.pathname +
@@ -192,8 +252,6 @@
     history.replaceState(null, "", nextUrl);
     window.scrollTo({ top: entry.scrollY, behavior: "smooth" });
 
-    removeScrollBackLinks();
-
     window.setTimeout(function () {
       updateScrollBackLink();
       const focusId = currentHashId();
@@ -201,17 +259,28 @@
         ? findTitleForAnchorId(focusId)
         : document.getElementById("hero-title");
       if (focusTarget) {
-        focusTarget.setAttribute("tabindex", "-1");
-        focusTarget.focus({ preventScroll: true });
-        focusTarget.addEventListener(
-          "blur",
-          function () {
-            focusTarget.removeAttribute("tabindex");
-          },
-          { once: true }
-        );
+        focusReturnLink(focusTarget);
       }
     }, 320);
+  }
+
+  function openNoticeDetailsForHash() {
+    const id = currentHashId();
+    if (!id) return null;
+    const el = document.getElementById(id);
+    if (!el || !el.matches("details.notice-details")) return null;
+    el.open = true;
+    return el;
+  }
+
+  function scrollToNoticeTarget(detailsEl) {
+    if (!detailsEl) return;
+    const summary = detailsEl.querySelector("summary");
+    if (!summary) return;
+    const headerEl = document.querySelector(".site-header");
+    const offset = (headerEl ? headerEl.offsetHeight : 64) + 8;
+    const top = summary.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   }
 
   function onInternalLinkClick(e) {
@@ -219,7 +288,18 @@
     if (!isInternalHashLink(anchor)) return;
 
     const toId = decodeURIComponent(anchor.getAttribute("href").slice(1));
-    if (toId === currentHashId()) return;
+    const noticeTarget = document.getElementById(toId);
+    if (noticeTarget && noticeTarget.matches("details.notice-details")) {
+      noticeTarget.open = true;
+    }
+    if (toId === currentHashId()) {
+      if (noticeTarget && noticeTarget.matches("details.notice-details")) {
+        window.setTimeout(function () {
+          scrollToNoticeTarget(noticeTarget);
+        }, 120);
+      }
+      return;
+    }
 
     pendingScrollReturn = {
       scrollY: window.scrollY,
@@ -241,6 +321,12 @@
   function onHashChange() {
     commitPendingScrollReturn();
     setNavOpen(false);
+    const notice = openNoticeDetailsForHash();
+    if (notice) {
+      window.setTimeout(function () {
+        scrollToNoticeTarget(notice);
+      }, 120);
+    }
     window.requestAnimationFrame(updateScrollBackLink);
   }
 
@@ -259,7 +345,50 @@
   });
 
   if (window.location.hash) {
+    const notice = openNoticeDetailsForHash();
+    if (notice) {
+      window.setTimeout(function () {
+        scrollToNoticeTarget(notice);
+      }, 120);
+    }
     window.requestAnimationFrame(updateScrollBackLink);
   }
+
+  function embedConstructionDiagramIfPresent() {
+    const media = document.getElementById("notice-elementary-activity-media");
+    if (!media || media.querySelector(".notice-media-item--construction")) {
+      return;
+    }
+
+    const url = "assets/f-puzzle-construction-detail.webp";
+    const probe = new Image();
+    probe.onload = function () {
+      const figure = document.createElement("figure");
+      figure.className =
+        "notice-media-item notice-media-item--construction";
+
+      const img = document.createElement("img");
+      img.className = "notice-media-photo notice-media-photo--construction";
+      img.src = url;
+      img.alt =
+        "여러 원호와 직선의 교점을 이용해 F-퍼즐의 분할선을 찾는 작도 과정";
+      img.width = 960;
+      img.height = 640;
+      img.decoding = "async";
+      img.loading = "lazy";
+
+      const caption = document.createElement("figcaption");
+      caption.className = "notice-media-caption";
+      caption.textContent =
+        "① 작도하기 · 원호와 직선이 만나는 점을 찾아 퍼즐을 나눌 선을 그립니다.";
+
+      figure.appendChild(img);
+      figure.appendChild(caption);
+      media.insertBefore(figure, media.firstChild);
+    };
+    probe.src = url;
+  }
+
+  embedConstructionDiagramIfPresent();
 
 })();

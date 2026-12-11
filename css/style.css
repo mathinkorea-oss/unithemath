@@ -714,28 +714,6 @@ html.hero-ink-preview .hero-photo-wrap::before {
   object-position: center center;
 }
 
-.hero-photo-caption {
-  margin: 0.65rem 0 0;
-  padding: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  text-align: center;
-  word-break: keep-all;
-}
-
-.hero-photo-caption-label {
-  display: block;
-  margin-bottom: 0.15rem;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.hero-photo-caption-text {
-  display: block;
-  font-weight: 500;
-}
-
 .home-quick-links {
   display: flex;
   flex-wrap: wrap;
@@ -1464,6 +1442,7 @@ html.hero-ink-preview .hero-photo-wrap::before {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
+  align-items: start;
 }
 
 @media (max-width: 899px) {
@@ -1556,6 +1535,11 @@ html.hero-ink-preview .hero-photo-wrap::before {
 
 .class-subsection-link:hover {
   color: var(--accent-hover);
+}
+
+.class-card .class-subsection-link {
+  display: inline-block;
+  margin-top: 1rem;
 }
 
 .tuition-fees-meta {
@@ -1669,43 +1653,6 @@ html.hero-ink-preview .hero-photo-wrap::before {
   line-height: 1.7;
   color: var(--text-muted);
   word-break: keep-all;
-}
-
-.class-card-subtitle {
-  margin: 1.15rem 0 0.4rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--navy);
-}
-
-.class-figure {
-  margin: 0.85rem 0 0;
-}
-
-.class-figure-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: var(--radius-md);
-  object-fit: cover;
-  object-position: 58% 42%;
-  max-height: 420px;
-}
-
-.class-figure-caption {
-  margin-top: 0.55rem;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  word-break: keep-all;
-}
-
-@media (max-width: 640px) {
-  .class-figure-photo {
-    object-position: 52% 38%;
-    max-height: none;
-    aspect-ratio: 4 / 3;
-  }
 }
 
 .class-two-solutions {
@@ -1841,6 +1788,170 @@ html.hero-ink-preview .hero-photo-wrap::before {
   font-size: 0.88rem;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+.notice-details {
+  border-bottom: 1px solid var(--border);
+  scroll-margin-top: calc(var(--header-h) + 8px);
+}
+
+.notice-list-item:last-child .notice-details {
+  border-bottom: none;
+}
+
+.notice-details-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.15rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--text);
+  transition: background var(--transition);
+}
+
+.notice-details-summary::-webkit-details-marker {
+  display: none;
+}
+
+.notice-details-summary::marker {
+  content: "";
+}
+
+.notice-details-summary:hover {
+  background: var(--accent-soft);
+  color: var(--navy);
+}
+
+.notice-details-summary:focus {
+  outline: none;
+}
+
+.notice-details-summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.notice-details-aside {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem 0.75rem;
+  margin-left: auto;
+}
+
+.notice-details-indicator {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.notice-details[open] .notice-details-indicator::before {
+  content: "접기";
+}
+
+.notice-details:not([open]) .notice-details-indicator::before {
+  content: "펼치기";
+}
+
+.notice-details .notice-details-indicator {
+  font-size: 0;
+}
+
+.notice-details .notice-details-indicator::before {
+  font-size: 0.82rem;
+}
+
+.notice-details-body {
+  padding: 0 1.15rem 1.15rem;
+  border-top: 1px dashed var(--border);
+}
+
+.notice-details-subtitle {
+  margin: 1rem 0 0.65rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  word-break: keep-all;
+}
+
+.notice-details-foot {
+  margin-top: 0.85rem !important;
+  margin-bottom: 0 !important;
+  font-size: 0.92rem;
+}
+
+.notice-details-body .scroll-back {
+  margin: 1rem 0 0;
+}
+
+.notice-details-body .scroll-back-link {
+  display: inline-block;
+}
+
+.notice-activity-media {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .notice-activity-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.notice-media-item {
+  margin: 0;
+  min-width: 0;
+}
+
+.notice-media-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center center;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+}
+
+.notice-media-photo--construction {
+  max-height: none;
+}
+
+.notice-media-photo--activity {
+  max-height: min(420px, 55vw);
+}
+
+.notice-media-caption {
+  margin-top: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .notice-list-title {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .notice-details-aside {
+    flex: 0 1 auto;
+  }
+
+  .notice-media-photo--activity {
+    max-height: none;
+  }
 }
 
 /* --- Contact --- */

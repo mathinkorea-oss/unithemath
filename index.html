@@ -18,7 +18,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
-    <link rel="stylesheet" href="css/style.css?v=home-content-4" />
+    <link rel="stylesheet" href="css/style.css?v=home-content-7" />
     <script>
       (function () {
         if (new URLSearchParams(location.search).get("hero") === "ink") {
@@ -158,12 +158,6 @@
                       fetchpriority="high"
                       decoding="async"
                     />
-                    <p class="hero-photo-caption">
-                      <span class="hero-photo-caption-label">선생님의 질문</span>
-                      <span class="hero-photo-caption-text"
-                        >n(A)=1은 무슨 뜻일까?</span
-                      >
-                    </p>
                   </div>
                 </div>
               </div>
@@ -402,8 +396,9 @@
                   <h3 class="class-card-title">중등 수학</h3>
                   <p class="class-card-meta">중1 ~ 중3 · 정규 수업</p>
                   <p>
-                    교과서 개념을 스스로 설명하고, 기본·심화 문제를 단계적으로
-                    풉니다. 계산 실수와 개념 혼동을 짚어 다시 풀며 익숙함을 쌓습니다.
+                    개념 강의에서 배운 내용을 자기 말로 정리하고, 기본부터 심화까지
+                    문제를 풀며 틀린 문제를 다시 살핍니다. 시험 전에는 학교별 범위에
+                    맞춰 교과서 개념을 점검하고 실전 문제로 마무리합니다.
                   </p>
                 </article>
 
@@ -411,9 +406,9 @@
                   <h3 class="class-card-title">고등 수학</h3>
                   <p class="class-card-meta">고1 ~ 고3 · 정규 수업</p>
                   <p>
-                    내신과 수능 공통의 기초를 교과서 중심으로 다집니다. 유형별
-                    문제에서 막히는 지점을 기록하고, 같은 개념을 다른 문장으로
-                    다시 연습합니다.
+                    개념 강의 후 핵심 내용을 정리하고, 기본·심화 문제와 오답을
+                    다시 풀며 평소 수업에서 수능까지 준비합니다. 내신 기간에는
+                    학교별 교과서와 부교재, 출제 경향에 맞춰 실전 감각을 기릅니다.
                   </p>
                 </article>
 
@@ -428,29 +423,14 @@
                   </p>
                   <p>
                     중학교 수학으로 이어지는 사고력과 교과서 읽기 습관을 미리
-                    경험하는 짧은 프로그램을 준비하고 있습니다. 일정과 신청 방법은
-                    확정되는 대로 공지사항에 안내합니다.
+                    경험하는 짧은 프로그램을 준비하고 있습니다.
                   </p>
-                  <h4 class="class-card-subtitle">활동 방법</h4>
-                  <p>
-                    퍼즐 조각을 돌리고 변을 맞대어 활동지에 그려진 모양을 맞춰
-                    봅니다. 손으로 만지며 비교하는 짧은 활동을 반복합니다.
-                  </p>
-                  <figure class="class-figure class-figure--elementary">
-                    <img
-                      class="class-figure-photo"
-                      src="assets/elementary-puzzle-yellow-f-desk.jpg"
-                      alt="책상 위의 노란 퍼즐 조각을 움직이며 활동지의 실루엣과 비교하는 손"
-                      width="960"
-                      height="640"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <figcaption class="class-figure-caption">
-                      조각을 돌리고 변을 맞대며, 활동지에 그려진 모양을 만들어
-                      봅니다.
-                    </figcaption>
-                  </figure>
+                  <a
+                    id="elementary-experience-example-link"
+                    class="class-subsection-link"
+                    href="#notice-elementary-experience"
+                    >체험 활동 예시 보기 →</a
+                  >
                 </article>
               </div>
 
@@ -677,16 +657,58 @@
               공지사항
             </h2>
             <ul class="notice-list">
-            <li>
-              <a class="notice-list-link" href="#elementary-math">
-                <span class="notice-list-title"
-                  >초등 4~6학년 수학체험 특강 개설 준비 중</span
+              <li class="notice-list-item">
+                <details
+                  class="notice-details"
+                  id="notice-elementary-experience"
                 >
-                <time class="notice-list-date" datetime="2026-12"
-                  >2026년 12월 중</time
-                >
-              </a>
-            </li>
+                  <summary class="notice-details-summary">
+                    <span class="notice-list-title"
+                      >초등 4~6학년 수학체험 특강 개설 준비 중</span
+                    >
+                    <span class="notice-details-aside">
+                      <time class="notice-list-date" datetime="2026-12"
+                        >2026년 12월 중</time
+                      >
+                      <span class="notice-details-indicator" aria-hidden="true"></span>
+                    </span>
+                  </summary>
+                  <div class="notice-details-body prose">
+                    <h3 class="notice-details-subtitle">
+                      활동 예시 · 자와 컴퍼스로 만드는 F-퍼즐
+                    </h3>
+                    <p>
+                      초등 수학체험에서 준비하는 활동 중 하나입니다. 자와
+                      컴퍼스로 퍼즐 조각을 직접 그려 자른 뒤, 여섯 조각으로 여러
+                      모양을 맞춰 봅니다. 그 과정에서 어떤 변의 길이가 같고 어떤
+                      각이 서로 맞물리는지 살펴봅니다.
+                    </p>
+                    <div
+                      class="notice-activity-media"
+                      id="notice-elementary-activity-media"
+                    >
+                      <figure class="notice-media-item notice-media-item--photo">
+                        <img
+                          class="notice-media-photo notice-media-photo--activity"
+                          src="assets/elementary-puzzle-yellow-f-desk.jpg"
+                          alt="학생이 책상 위의 노란 퍼즐 조각을 실루엣 활동지와 비교하는 모습"
+                          width="960"
+                          height="640"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption class="notice-media-caption">
+                          ② 맞춰 보기 · 직접 만든 여섯 조각을 돌려 실루엣을
+                          완성합니다.
+                        </figcaption>
+                      </figure>
+                    </div>
+                    <p class="notice-details-foot">
+                      일정과 신청 방법은 확정되는 대로 이 공지에서 안내합니다.
+                    </p>
+                  </div>
+                </details>
+              </li>
             </ul>
           </div>
           </div>
@@ -813,6 +835,6 @@
       </div>
     </footer>
 
-    <script src="js/main.js?v=scroll-back-3"></script>
+    <script src="js/main.js?v=notice-details-2"></script>
   </body>
 </html>
