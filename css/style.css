@@ -79,6 +79,26 @@ a:hover {
   color: var(--accent-hover);
 }
 
+.prose a:link,
+.prose a:visited,
+.director-list--research a:link,
+.director-list--research a:visited {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.prose a:hover,
+.director-list--research a:hover {
+  color: var(--accent-hover);
+}
+
+.prose a:focus-visible,
+.director-list--research a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .container {
   width: var(--container);
   margin-inline: auto;
@@ -678,6 +698,44 @@ html.hero-ink-preview .hero-photo-wrap::before {
   object-position: 72% center;
 }
 
+.hero-photo-wrap--embedded-frame {
+  overflow: visible;
+  border-radius: 0;
+  background: transparent;
+}
+
+.hero-photo-wrap--embedded-frame::before {
+  display: none;
+}
+
+.hero-photo--notebook-framed {
+  max-height: min(52vh, 460px);
+  object-fit: contain;
+  object-position: center center;
+}
+
+.hero-photo-caption {
+  margin: 0.65rem 0 0;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.hero-photo-caption-label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.hero-photo-caption-text {
+  display: block;
+  font-weight: 500;
+}
+
 .home-quick-links {
   display: flex;
   flex-wrap: wrap;
@@ -783,6 +841,19 @@ html.hero-ink-preview .hero-photo-wrap::before {
     width: 100%;
     aspect-ratio: 3 / 2;
     object-position: 68% center;
+  }
+
+  .hero-photo--notebook-framed {
+    aspect-ratio: auto;
+    max-height: none;
+    width: 100%;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .hero-photo-wrap--embedded-frame {
+    margin-inline: auto;
+    max-width: 100%;
   }
 
   .home-quick-links {
@@ -1468,7 +1539,19 @@ html.hero-ink-preview .hero-photo-wrap::before {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.class-subsection-link:visited {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.class-subsection-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .class-subsection-link:hover {
@@ -1578,6 +1661,103 @@ html.hero-ink-preview .hero-photo-wrap::before {
 
 .director-list--research li {
   border-left-color: rgba(26, 39, 68, 0.25);
+}
+
+.director-research-intro {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1rem, 0.2vw + 0.97rem, 1.125rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.class-card-subtitle {
+  margin: 1.15rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.class-figure {
+  margin: 0.85rem 0 0;
+}
+
+.class-figure-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: 58% 42%;
+  max-height: 420px;
+}
+
+.class-figure-caption {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .class-figure-photo {
+    object-position: 52% 38%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.class-two-solutions {
+  margin-top: 1.75rem;
+}
+
+.class-two-solutions-title {
+  margin: 0 0 0.5rem;
+}
+
+.class-two-solutions-intro {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  word-break: keep-all;
+}
+
+.class-two-solutions .learning-example-heading {
+  font-size: 0.95rem;
+}
+
+.math-line {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.math-line--inline {
+  display: inline;
+  white-space: nowrap;
+}
+
+.math-var {
+  font-style: italic;
+}
+
+.math-sup {
+  font-size: 0.78em;
+  vertical-align: super;
+}
+
+.math-sqrt {
+  white-space: nowrap;
+}
+
+.math-sqrt-radicand {
+  text-decoration: overline;
+  text-decoration-thickness: 1px;
+  padding-inline: 0.05em;
 }
 
 /* --- Learning example --- */
@@ -1957,6 +2137,17 @@ html.hero-ink-preview .hero-photo-wrap::before {
 .footer-line a:hover {
   color: #fff;
   text-decoration-color: currentColor;
+}
+
+.footer-line a:visited {
+  color: var(--footer-ink-text);
+  text-decoration: underline;
+}
+
+.footer-line a:focus-visible {
+  outline: 2px solid var(--footer-ink-text);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .footer-line--copy {

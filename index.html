@@ -18,7 +18,7 @@
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
     />
-    <link rel="stylesheet" href="css/style.css?v=careers-3" />
+    <link rel="stylesheet" href="css/style.css?v=home-content-4" />
     <script>
       (function () {
         if (new URLSearchParams(location.search).get("hero") === "ink") {
@@ -148,16 +148,22 @@
                   </p>
                 </div>
                 <div class="hero-visual">
-                  <div class="hero-photo-wrap">
+                  <div class="hero-photo-wrap hero-photo-wrap--embedded-frame">
                     <img
-                      class="hero-photo"
-                      src="assets/hero-home.jpg"
-                      alt="노트에 수학 풀이를 쓰는 손"
-                      width="885"
-                      height="392"
+                      class="hero-photo hero-photo--notebook-framed"
+                      src="assets/hero-trig-graph-notebook-question-revised.jpg"
+                      alt="두 삼각함수 그래프를 비교하며 집합 A의 원소 개수를 생각해 보는 풀이 노트"
+                      width="1200"
+                      height="675"
                       fetchpriority="high"
                       decoding="async"
                     />
+                    <p class="hero-photo-caption">
+                      <span class="hero-photo-caption-label">선생님의 질문</span>
+                      <span class="hero-photo-caption-text"
+                        >n(A)=1은 무슨 뜻일까?</span
+                      >
+                    </p>
                   </div>
                 </div>
               </div>
@@ -266,7 +272,7 @@
 
           <div class="director-profile-content prose">
             <p>
-              안녕하세요. 유니더수학 원장입니다. 고등학교에서 약 27년간 수학을
+              안녕하세요. 유니더수학 원장입니다. 고등학교에서 20여 년간 수학을
               가르쳤고, 수학교육을 연구하며 교과서 집필과 대학수학능력시험
               출제·검토에 참여했습니다. 학교와 연구 현장에서 쌓은 경험은 지금
               유니더수학의 수업을 설계하는 바탕이 되었습니다.
@@ -283,11 +289,13 @@
                 <strong class="director-career-label">학위·교직</strong>
                 <div class="director-career-detail">
                   <span>수학교육학 박사</span>
-                  <span>전 고등학교 수학교사(약 27년)</span>
+                  <span>전 고등학교 수학교사</span>
                 </div>
               </li>
               <li class="director-career-item">
-                <strong class="director-career-label">출제·평가</strong>
+                <strong class="director-career-label"
+                  >주요 출제·평가 경력</strong
+                >
                 <div class="director-career-detail">
                   <span>대학수학능력시험 출제위원</span>
                   <span>EBS 수능특강·수능완성 감수위원</span>
@@ -344,7 +352,10 @@
               </li>
             </ul>
 
-            <h3 class="director-subtitle">대표 연구</h3>
+            <h3 class="director-subtitle">주요 연구 논문</h3>
+            <p class="director-research-intro">
+              수학교육 관련 연구 중 세 편을 소개합니다.
+            </p>
             <ul class="director-list director-list--research">
               <li>
                 「고등학생의 수학 자기조절 학습 요인에 대한 집단별 수준 차이
@@ -420,6 +431,26 @@
                     경험하는 짧은 프로그램을 준비하고 있습니다. 일정과 신청 방법은
                     확정되는 대로 공지사항에 안내합니다.
                   </p>
+                  <h4 class="class-card-subtitle">활동 방법</h4>
+                  <p>
+                    퍼즐 조각을 돌리고 변을 맞대어 활동지에 그려진 모양을 맞춰
+                    봅니다. 손으로 만지며 비교하는 짧은 활동을 반복합니다.
+                  </p>
+                  <figure class="class-figure class-figure--elementary">
+                    <img
+                      class="class-figure-photo"
+                      src="assets/elementary-puzzle-yellow-f-desk.jpg"
+                      alt="책상 위의 노란 퍼즐 조각을 움직이며 활동지의 실루엣과 비교하는 손"
+                      width="960"
+                      height="640"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <figcaption class="class-figure-caption">
+                      조각을 돌리고 변을 맞대며, 활동지에 그려진 모양을 만들어
+                      봅니다.
+                    </figcaption>
+                  </figure>
                 </article>
               </div>
 
@@ -508,6 +539,58 @@
               틀린 문제는 풀이 과정을 되돌아보며 같은 유형을 다시 도전합니다.
             </p>
           </div>
+
+          <article
+            class="learning-example class-two-solutions"
+            id="two-solutions-example"
+            aria-labelledby="two-solutions-title"
+          >
+            <p class="learning-example-label">수업 방식 예시</p>
+            <h3 class="section-title section-title--sub class-two-solutions-title" id="two-solutions-title">
+              한 문제, 두 번의 풀이
+            </h3>
+            <p class="class-two-solutions-intro">
+              처음 풀이에서 놓친 조건을 찾고, 같은 문제를 다시 풀며 무엇이
+              달라졌는지 확인합니다.
+            </p>
+            <div class="learning-example-block class-two-solutions-block">
+              <h4 class="learning-example-heading">문제</h4>
+              <p class="math-line">
+                <span class="math-sqrt"
+                  >√<span class="math-sqrt-radicand"
+                    ><span class="math-var">x</span>+2</span
+                  ></span
+                >=<span class="math-var">x</span>를 풀어 보세요.
+              </p>
+            </div>
+            <div class="learning-example-block class-two-solutions-block">
+              <h4 class="learning-example-heading">처음 풀이</h4>
+              <p>
+                양변을 제곱하면
+                <span class="math-line math-line--inline"
+                  ><span class="math-var">x</span>+2=<span class="math-var"
+                    >x</span
+                  ><sup class="math-sup">2</sup></span
+                >이므로
+                <span class="math-var">x</span>=−1 또는
+                <span class="math-var">x</span>=2라고 답했습니다.
+              </p>
+            </div>
+            <div class="learning-example-block class-two-solutions-block">
+              <h4 class="learning-example-heading">선생님의 질문</h4>
+              <p>
+                “두 값을 처음 식에 넣으면 모두 등식이 성립할까?”
+              </p>
+            </div>
+            <div class="learning-example-block class-two-solutions-block">
+              <h4 class="learning-example-heading">다시 쓴 풀이</h4>
+              <p>
+                <span class="math-var">x</span>=−1이면 왼쪽은 1, 오른쪽은 −1입니다.
+                <span class="math-var">x</span>=2이면 양쪽 모두 2입니다. 따라서 해는
+                <span class="math-var">x</span>=2입니다.
+              </p>
+            </div>
+          </article>
           </div>
           </div>
         </div>
