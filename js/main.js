@@ -392,3 +392,30 @@
   embedConstructionDiagramIfPresent();
 
 })();
+
+// GA4: count visits and outbound consultation clicks on the live site only.
+(function () {
+  const id = "G-HG2LRKRK9G";
+  if (location.hostname !== "unithemath.com" || window["ga-disable-" + id]) return;
+  if (document.querySelector('script[src*="gtag/js?id=' + id + '"]')) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", id, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+
+  const tag = document.createElement("script");
+  tag.async = true;
+  tag.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.appendChild(tag);
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (!link || link.origin !== "https://booking.naver.com") return;
+    if (!/^\/booking\/6\/bizes\/1115546(?:\/|$)/.test(link.pathname)) return;
+    gtag("event", "naver_booking_click", { send_to: id });
+  }, true);
+})();
